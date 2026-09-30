@@ -104,6 +104,16 @@ using Webex multipart upload. By default, the command uses the Webex endpoint an
 Pass `--token` without a value to enter a temporary token through a hidden prompt, or use `--token=<token>` to provide
 an explicit override. The command never prints the token.
 
+To find the room ID of a space by its name, use `webex:rooms`. It lists the title, type and ID of every room the
+token can see, optionally filtered by a case-insensitive part of the title. It accepts the same `--token` option.
+
+```bash
+php artisan webex:rooms
+php artisan webex:rooms 'catalogotr'
+```
+
+Only rooms the bot or user is a member of are returned.
+
 If you are new to Laravel Notification, I highly recommend reading the official documentation which goes over the basics
 of [generating](https://laravel.com/docs/11.x/notifications#generating-notifications)
 and [sending](https://laravel.com/docs/11.x/notifications#sending-notifications) notifications. The guide below assumes

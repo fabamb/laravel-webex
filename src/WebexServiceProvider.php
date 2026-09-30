@@ -2,6 +2,7 @@
 
 namespace Fabamb\LaravelWebex;
 
+use Fabamb\LaravelWebex\Console\Commands\WebexRoomsCommand;
 use Fabamb\LaravelWebex\Console\Commands\WebexSendCommand;
 use GuzzleHttp\Client as HttpClient;
 use Illuminate\Notifications\ChannelManager;
@@ -18,6 +19,7 @@ class WebexServiceProvider extends ServiceProvider
 
         if ($this->app->runningInConsole()) {
             $this->commands([
+                WebexRoomsCommand::class,
                 WebexSendCommand::class,
             ]);
         }
