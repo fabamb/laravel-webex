@@ -14,6 +14,11 @@ use Psr\Http\Message\ResponseInterface;
 class WebexChannel
 {
     /**
+     * Webex messages endpoint used when services.webex.url is not configured.
+     */
+    public const DEFAULT_URL = 'https://webexapis.com/v1/messages';
+
+    /**
      * The HTTP client instance.
      */
     protected HttpClient $http;
@@ -93,8 +98,8 @@ class WebexChannel
 
     private function configuredRecipient(): ?string
     {
-        $roomId = config('webex.room_id');
-        $email = config('webex.to_person_email');
+        $roomId = config('services.webex.room_id');
+        $email = config('services.webex.to_person_email');
 
         if ($roomId !== null && $email !== null) {
             throw CouldNotSendNotification::ambiguousRecipientConfiguration();

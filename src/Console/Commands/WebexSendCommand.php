@@ -2,6 +2,7 @@
 
 namespace Fabamb\LaravelWebex\Console\Commands;
 
+use Fabamb\LaravelWebex\WebexChannel;
 use GuzzleHttp\Client;
 use Illuminate\Console\Command;
 use Psr\Http\Message\ResponseInterface;
@@ -29,8 +30,8 @@ class WebexSendCommand extends Command
             return self::FAILURE;
         }
 
-        $roomId = $roomOption !== null ? $roomOption : ($emailOption === null ? $this->configuration('webex.room_id') : null);
-        $email = $emailOption !== null ? $emailOption : ($roomOption === null ? $this->configuration('webex.to_person_email') : null);
+        $roomId = $roomOption !== null ? $roomOption : ($emailOption === null ? $this->configuration('services.webex.room_id') : null);
+        $email = $emailOption !== null ? $emailOption : ($roomOption === null ? $this->configuration('services.webex.to_person_email') : null);
 
         if (($roomId === null) === ($email === null)) {
             $this->error('Specify exactly one of --room-id or --to-person-email.');
@@ -46,7 +47,7 @@ class WebexSendCommand extends Command
         }
 
         if (! $tokenOptionWasProvided) {
-            $token ??= $this->configuration('webex.token');
+            $token ??= $this->configuration('services.webex.token');
         }
 
         if (! is_string($token) || $token === '') {
@@ -107,7 +108,7 @@ class WebexSendCommand extends Command
     protected function sendRequest(string $token, array $request): ResponseInterface
     {
         return (new Client([
-            'base_uri' => rtrim((string) $this->configuration('webex.url'), '/'),
+            'base_uri' => rtrim((string) ($this->configuration('services.webex.url') ?? WebexChannel::DEFAULT_URL), '/'),
             'connect_timeout' => 5,
             'timeout' => 15,
             'headers' => [

@@ -69,15 +69,21 @@ composer require fabamb/laravel-webex
 
 ### Add Webex configuration
 
-The package provides `config/webex.php`. Publish it with:
+Add a `webex` entry to `config/services.php`:
 
-```bash
-php artisan vendor:publish --tag=webex-config
+```php
+'webex' => [
+    'url' => env('WEBEX_URL', 'https://webexapis.com/v1/messages'),
+    'token' => env('WEBEX_TOKEN'),
+    'room_id' => env('WEBEX_ROOM_ID'),
+    'to_person_email' => env('WEBEX_TO_PERSON_EMAIL'),
+],
 ```
 
 Set `WEBEX_URL`, `WEBEX_TOKEN`, `WEBEX_ROOM_ID` and `WEBEX_TO_PERSON_EMAIL`
-[environment variables](https://laravel.com/docs/10.x/configuration#environment-configuration)
-to define the endpoint, token and optional default recipient. Configure exactly one default
+[environment variables](https://laravel.com/docs/configuration#environment-configuration)
+to define the endpoint, token and optional default recipient. When `url` is not set, the
+package uses `https://webexapis.com/v1/messages`. Configure exactly one default
 recipient. It is used by `webex:send` and by notifications that do not specify a recipient
 through `Notification::route()` or `toWebex()`.
 
@@ -100,7 +106,7 @@ php artisan webex:send 'MyApp test message' --room-id='<room-id>' --token
 ```
 
 Exactly one recipient must be provided either by option or configuration. The `--file` option attaches one local file
-using Webex multipart upload. By default, the command uses the Webex endpoint and token from `config/webex.php`.
+using Webex multipart upload. By default, the command uses the Webex endpoint and token from `services.webex`.
 Pass `--token` without a value to enter a temporary token through a hidden prompt, or use `--token=<token>` to provide
 an explicit override. The command never prints the token.
 

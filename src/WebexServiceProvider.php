@@ -13,10 +13,6 @@ class WebexServiceProvider extends ServiceProvider
 {
     public function boot(): void
     {
-        $this->publishes([
-            __DIR__.'/../config/webex.php' => config_path('webex.php'),
-        ], 'webex-config');
-
         if ($this->app->runningInConsole()) {
             $this->commands([
                 WebexRoomsCommand::class,
@@ -27,13 +23,11 @@ class WebexServiceProvider extends ServiceProvider
 
     public function register(): void
     {
-        $this->mergeConfigFrom(__DIR__.'/../config/webex.php', 'webex');
-
         $this->app->bind(WebexChannel::class, function (): WebexChannel {
             return new WebexChannel(
                 new HttpClient,
-                config('webex.url'),
-                config('webex.token'),
+                config('services.webex.url') ?? WebexChannel::DEFAULT_URL,
+                config('services.webex.token'),
             );
         });
 

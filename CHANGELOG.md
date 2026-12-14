@@ -2,6 +2,14 @@
 
 All notable changes to `webex` will be documented in this file
 
+## Unreleased
+
+### Changed
+
+* **Breaking:** the configuration moved from `config/webex.php` to the `webex` entry of `config/services.php`.
+  The package no longer ships or publishes its own configuration file; the endpoint defaults to
+  `https://webexapis.com/v1/messages` when `services.webex.url` is not set.
+
 ## v0.1.3 - 2026-09-17
 
 ### Added

@@ -19,10 +19,10 @@ class WebexRoomsCommandTest extends TestCase
 
         $this->container = new TestContainer;
         $this->container->instance('config', new TestConfigRepository([
-            'webex' => [
+            'services' => ['webex' => [
                 'url' => 'https://webex.test/v1/messages',
                 'token' => 'configured-token',
-            ],
+            ]],
         ]));
         Container::setInstance($this->container);
     }

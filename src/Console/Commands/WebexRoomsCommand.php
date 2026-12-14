@@ -2,6 +2,7 @@
 
 namespace Fabamb\LaravelWebex\Console\Commands;
 
+use Fabamb\LaravelWebex\WebexChannel;
 use GuzzleHttp\Client;
 use Illuminate\Console\Command;
 use Psr\Http\Message\ResponseInterface;
@@ -24,7 +25,7 @@ class WebexRoomsCommand extends Command
         }
 
         if (! $tokenOptionWasProvided) {
-            $token ??= $this->configuration('webex.token');
+            $token ??= $this->configuration('services.webex.token');
         }
 
         if (! is_string($token) || $token === '') {
@@ -34,7 +35,7 @@ class WebexRoomsCommand extends Command
         }
 
         // The rooms endpoint lives next to the configured messages endpoint.
-        $url = dirname(rtrim((string) $this->configuration('webex.url'), '/')).'/rooms?max=1000';
+        $url = dirname(rtrim((string) ($this->configuration('services.webex.url') ?? WebexChannel::DEFAULT_URL), '/')).'/rooms?max=1000';
         $name = mb_strtolower((string) $this->argument('name'));
         $rows = [];
 
